@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Attendance QR</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+body{
+font-family:Arial;
+text-align:center;
+margin-top:40px;
+}
+#qrcode{
+margin:auto;
+width:250px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>Attendance QR</h2>
+<p>QR updates every 30 seconds</p>
+
+<div id="qrcode"></div>
+
+<script>
+
+const formBase =
+"https://docs.google.com/forms/d/e/1FAIpQLScoE6xe0p7vZaKzrFkfbP8Dl52hhXGo9jQHlhX2R8N0kPJKDA/viewform?usp=pp_url&entry.1607314733=";
+
+function generateQR(){
+
+let block = Math.floor(Date.now()/30000);
+let code = block.toString(36);
+
+let link = formBase + code;
+
+document.getElementById("qrcode").innerHTML="";
+
+new QRCode(document.getElementById("qrcode"),{
+text:link,
+width:250,
+height:250
+});
+
+}
+
+generateQR();
+setInterval(generateQR,30000);
+
+</script>
+
+</body>
+</html>
